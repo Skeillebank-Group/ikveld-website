@@ -111,6 +111,10 @@
   .sfoot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin-top: 18px; font-size: 15px; }
   .sfoot-links a { color: var(--muted); text-decoration: none; }
   .sfoot-links a:hover { color: var(--text); }
+  .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; font-size: 15px; }
+  .social a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none; }
+  .social a:hover { color: var(--text); }
+  .social svg { width: 18px; height: 18px; display: block; }
   .family { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
   a.family-label { flex-basis: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; font-size: 14px; color: var(--muted); text-decoration: none; }
   .family-label img { height: 24px; width: auto; display: block; }
