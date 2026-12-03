@@ -1,0 +1,24 @@
+name: Brand check
+
+# Runs the brand check on every pull request (voice.md: "Before any page ships, run the brand check").
+# A pull request fails only if it adds a FAIL; the run page lists every finding. Run it by hand for a full report.
+# The check itself is shared by all the sites: Skeillebank-Group/skeillebank-website/.github/actions/brand-check.
+
+on:
+  pull_request:
+    paths-ignore: ['**/*.md']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brand-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  brand-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: Skeillebank-Group/skeillebank-website/.github/actions/brand-check@main
