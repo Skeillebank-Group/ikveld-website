@@ -36,8 +36,8 @@
   .nav a:hover { opacity: 1; text-decoration: underline; }
   @media (max-width: 640px) { .nav { display: none; } }
 
-  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 64px 0 48px; }
-  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; padding: 64px 0 48px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); padding-top: 40px; } }
   .status { display: inline-block; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--primary); font-weight: 500; margin: 0 0 16px; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 18px; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
   h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; }
@@ -48,6 +48,20 @@
   .btn.primary { background: var(--primary); color: var(--on-primary); }
   .btn.ghost { border: 1.5px solid var(--primary); color: var(--primary); background: transparent; }
   .btn:active { transform: translateY(1px); }
+  /* Google Play badge (Google's own artwork, unaltered). Hidden on iPhone and iPad, where it can't be used. */
+  .play { display: inline-flex; align-items: center; border-radius: 8px; }
+  .play img { display: block; height: 48px; width: auto; }
+  .ios .play { display: none; }
+  .last .cta-row { justify-content: center; align-items: center; }
+  /* Phones: the two ways in side by side at the same size, "See how it works" full width below. */
+  @media (max-width: 560px) {
+    .cta-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+    .cta-row .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 8px 12px; }
+    .cta-row .btn.ghost { grid-column: 1 / -1; }
+    .ios .cta-row .btn.ghost { grid-column: auto; }
+    .cta-row .play { justify-content: center; }
+    .cta-row .play img { height: auto; width: 100%; max-width: 176px; }
+  }
 
   /* An example plan, as the app shows it. */
   .plan { background: var(--surface); border-radius: 16px; padding: 22px; position: relative;
