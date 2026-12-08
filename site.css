@@ -53,6 +53,9 @@
   .play img { display: block; height: 48px; width: auto; }
   .ios .play { display: none; }
   .last .cta-row { justify-content: center; align-items: center; }
+  /* iPhone has no store badge: one line on how to keep iKveld on the Home Screen. */
+  .iphone { font-size: 15px; color: var(--muted); margin: 14px 0 0; max-width: 34em; }
+  .last .iphone { margin: -10px auto 24px; }
   /* Phones: the two ways in side by side at the same size, "See how it works" full width below. */
   @media (max-width: 560px) {
     .cta-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
