@@ -120,6 +120,15 @@
   .play img { display: block; height: 48px; width: auto; }
   .ios .play { display: none; }
   .last .cta-row { justify-content: center; align-items: center; }
+  /* Phones: the two ways in side by side at the same size, "See how it works" full width below. */
+  @media (max-width: 560px) {
+    .cta-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+    .cta-row .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 8px 12px; }
+    .cta-row .btn.ghost { grid-column: 1 / -1; }
+    .ios .cta-row .btn.ghost { grid-column: auto; }
+    .cta-row .play { justify-content: center; }
+    .cta-row .play img { height: auto; width: 100%; max-width: 176px; }
+  }
 
   /* An example plan, as the app shows it. */
   .plan { background: var(--surface); border-radius: 16px; padding: 22px; position: relative;
