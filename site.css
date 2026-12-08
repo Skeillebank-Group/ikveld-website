@@ -48,6 +48,11 @@
   .btn.primary { background: var(--primary); color: var(--on-primary); }
   .btn.ghost { border: 1.5px solid var(--primary); color: var(--primary); background: transparent; }
   .btn:active { transform: translateY(1px); }
+  /* Google Play badge (Google's own artwork, unaltered). Hidden on iPhone and iPad, where it can't be used. */
+  .play { display: inline-flex; align-items: center; border-radius: 8px; }
+  .play img { display: block; height: 48px; width: auto; }
+  .ios .play { display: none; }
+  .last .cta-row { justify-content: center; align-items: center; }
 
   /* An example plan, as the app shows it. */
   .plan { background: var(--surface); border-radius: 16px; padding: 22px; position: relative;

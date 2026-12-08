@@ -50,6 +50,16 @@
       "areaServed": { "@type": "Place", "name": "Northern Ireland" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
       "publisher": { "@id": "https://ikveld.com/#company" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "iKveld: Date Night & Pub Crawl",
+      "url": "https://play.google.com/store/apps/details?id=com.ikveld.app",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.ikveld.app",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+      "publisher": { "@id": "https://ikveld.com/#company" }
     }
   ]
 }
@@ -105,6 +115,11 @@
   .btn.primary { background: var(--primary); color: var(--on-primary); }
   .btn.ghost { border: 1.5px solid var(--primary); color: var(--primary); background: transparent; }
   .btn:active { transform: translateY(1px); }
+  /* Google Play badge (Google's own artwork, unaltered). Hidden on iPhone and iPad, where it can't be used. */
+  .play { display: inline-flex; align-items: center; border-radius: 8px; }
+  .play img { display: block; height: 48px; width: auto; }
+  .ios .play { display: none; }
+  .last .cta-row { justify-content: center; align-items: center; }
 
   /* An example plan, as the app shows it. */
   .plan { background: var(--surface); border-radius: 16px; padding: 22px; position: relative;
@@ -212,6 +227,7 @@
 /* Headings, the wordmark and the big lines in Young Serif, as in the app: one weight, no tightened spacing. Kept last so it wins over the weights set above. */
 h1, h2, h3, .wordmark, .land, .breath p, .plan .name, .without h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
 </style>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios")</script>
 </head>
 <body>
 <header class="site-header">
@@ -238,6 +254,7 @@ h1, h2, h3, .wordmark, .land, .breath p, .plan .name, .without h3 { font-family:
       <p class="lead">Say where you're starting, when, and what you both like. iKveld plans dinner, something before or after and when to set off, and the two of you choose. Starting in Omagh, Enniskillen, Derry/Londonderry and Strabane.</p>
       <div class="cta-row">
         <a class="btn primary" href="https://app.ikveld.com/">Open iKveld</a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.ikveld.app" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" width="162" height="48"></a>
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
     </div>
@@ -370,7 +387,7 @@ h1, h2, h3, .wordmark, .land, .breath p, .plan .name, .without h3 { font-family:
   <section class="last" id="launch">
     <h2>Free until 28 February 2027</h2>
     <p>Plan as many evenings as you like while the pilot runs. Your first plan needs no account.</p>
-    <p><a class="btn primary" href="https://app.ikveld.com/">Open iKveld</a></p>
+    <p class="cta-row"><a class="btn primary" href="https://app.ikveld.com/">Open iKveld</a> <a class="play" href="https://play.google.com/store/apps/details?id=com.ikveld.app" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" width="162" height="48"></a></p>
     <form class="signup" action="https://3156a3ab.sibforms.com/serve/MUIFAGjV-zUfcqCntS_o_ncw4vfMBBFPgkf0wUNLIs1iCVsAwgs4yk5uv6b-KmCj1Ua1kl5q1ILLOsngZYg_tvzyiwTN46jujnQcZWJXBQNypKvfVNk0cnjvrT3RWGncwRZUglNGFI-xEhy093mZWnL3lvob7wXQJEFdvdzqoUvWy5r4keK-ZZtm9ZNAGUYvgQoGF8-kL7ayw7OPmw==" method="POST" data-signup>
       <label class="vh" for="signup-email">Your email address</label>
       <div class="signup-row">
@@ -415,6 +432,7 @@ h1, h2, h3, .wordmark, .land, .breath p, .plan .name, .without h3 { font-family:
     <p>iKveld is provided by Skeillebank Ltd, registered in Northern Ireland, company no. NI744153. Registered office: 8 Manse Road, Drumquin, BT78 4SD.</p>
     <p>This website sets no cookies. If you ask for news, your email address is kept by Brevo, our email service in the EU, until you unsubscribe, and used only for iKveld news. The app's <a href="https://app.ikveld.com/privacy">privacy notice</a> and <a href="https://app.ikveld.com/terms">terms</a>.</p>
     <p>Places: © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer nofollow">OpenStreetMap contributors</a> and <a href="https://overturemaps.org" rel="noopener noreferrer nofollow">Overture Maps Foundation</a>.</p>
+    <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
     <p>© 2026 Skeillebank Ltd · <a href="mailto:hello@ikveld.com">hello@ikveld.com</a></p>
   </div>
 </footer>
