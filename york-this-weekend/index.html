@@ -43,9 +43,8 @@
 <main class="wrap">
   <div class="hero" style="grid-template-columns: minmax(0, 1fr); padding-bottom: 40px;">
     <div>
-      <p class="status" id="when" data-last-day="2027-01-10">Friday 8 and Saturday 9 January 2027</p>
       <h1>York this weekend, planned.</h1>
-      <p class="lead" id="lead" style="max-width: 34em;"><strong>Three nights out, ready to go on.</strong> Where to eat, what's on after, what it costs and how far you'll walk. Pick one, then book on each place's own website. There's nothing to sign up for.</p>
+      <p class="lead" id="lead" data-last-day="2027-01-10" style="max-width: 34em;"><strong>Three nights out for Friday 8 and Saturday 9 January, ready to go on.</strong> Pick one, then book on each place's own website. There's nothing to sign up for.</p>
       <div class="cta-row wide">
         <a class="btn primary" href="#nights">See the three nights</a>
         <a class="btn ghost" href="https://app.ikveld.com/go/york-weekend">Plan your own night</a>
@@ -55,8 +54,8 @@
 
   <div class="nights" id="nights">
     <article class="plan">
-      <p class="tag">Friday 8 January, for two</p>
       <h2 class="name">Dinner, then a pub that says no to groups</h2>
+      <p class="tag">Friday 8 January, for two</p>
       <ul>
         <li><time>19:00</time><div><strong>Ate O'Clock</strong><span>13a High Ousegate. Mains from £18 for wild mushroom linguini to £38 for fillet steak.</span><span class="walk">Then a 5-minute walk</span></div></li>
         <li><time>21:00</time><div><strong>The Blue Bell</strong><span>53 Fossgate. York's smallest pub, by its own account, with its Edwardian interior from 1903 still in place. Groups are turned away, so two is the right number. Open until 23:00.</span></div></li>
@@ -71,8 +70,8 @@
     </article>
 
     <article class="plan">
-      <p class="tag">Saturday 9 January, for two</p>
       <h2 class="name">Fire, steak frites and a murder</h2>
+      <p class="tag">Saturday 9 January, for two</p>
       <ul>
         <li><time>16:00</time><div><strong>Let's Glow</strong><span>St Sampson's Square. A fire and LED show, 40 minutes long. Free, with no ticket.</span><span class="walk">Then a 6-minute walk</span></div></li>
         <li><time>17:00</time><div><strong>Rustique</strong><span>28 Castlegate. A French bistro whose set menu runs until 19:00 on Saturdays: 2 courses for £25.</span><span class="walk">Then a 3-minute walk</span></div></li>
@@ -89,8 +88,8 @@
     </article>
 
     <article class="plan friends">
-      <p class="tag">Saturday 9 January, with friends</p>
       <h2 class="name">Pizza, pop punk and nowhere to sit</h2>
+      <p class="tag">Saturday 9 January, with friends</p>
       <ul>
         <li><time>17:30</time><div><strong>Delrio's</strong><span>10-12 Blossom Street, down a flight of stairs. Pizzas from £13.50. It's their last night before a winter break, until 26 January.</span><span class="walk">Then a 5-minute walk</span></div></li>
         <li><time>19:30</time><div><strong>Downloaded</strong><span>The Crescent, 8 The Crescent. A tribute to Download Festival, from pop punk to nu metal, until 23:00. It's a standing show.</span></div></li>
@@ -168,11 +167,10 @@
 <script>
 /* Once the weekend is over, the page says so instead of passing off old plans as new. */
 (function () {
-  var when = document.getElementById("when");
+  var lead = document.getElementById("lead");
   var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
-  if (today <= when.dataset.lastDay) return;
-  when.textContent = "Last weekend's plans";
-  document.getElementById("lead").textContent = "These three nights have been and gone. The next ones are on their way, and you can plan your own in the meantime.";
+  if (today <= lead.dataset.lastDay) return;
+  lead.textContent = "These three nights have been and gone. The next ones are on their way, and you can plan your own in the meantime.";
 })();
 </script>
 </body>
