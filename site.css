@@ -149,6 +149,7 @@
 .towns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; max-width: 760px; }
 @media (max-width: 560px) { .towns { grid-template-columns: minmax(0, 1fr); } }
 .towns div { border-top: 1.5px solid var(--text); padding-top: 12px; }
+.towns .wide { grid-column: 1 / -1; }
 .towns h3 { margin: 0 0 6px; }
 .towns a { display: block; padding: 6px 0; text-decoration: none; }
 .towns a:hover { text-decoration: underline; }
